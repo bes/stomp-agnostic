@@ -23,7 +23,7 @@ bytes = "1.11.0"
 custom_debug_derive = "0.6.2"
 anyhow = "1.0.100"
 thiserror = "2.0.17"
-winnow = "0.7.14"
+winnow = "1.0.5"
 async-trait = "0.1.89"
 tracing = { version = "0.1" }
 

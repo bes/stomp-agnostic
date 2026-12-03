@@ -1,5 +1,5 @@
 use crate::frame::parse_frame;
-use crate::transport::{ReadData, ReadError, WriteError};
+use crate::transport::{ParseError, ReadData, ReadError, WriteError};
 use crate::{FromServer, Message, ToServer};
 use async_trait::async_trait;
 use bytes::{Buf, Bytes, BytesMut};
@@ -63,7 +63,9 @@ where
             Ok(frame) => Message::<FromServer>::from_frame(frame),
             // Need more data
             Err(ErrMode::Incomplete(_)) => return Ok(None),
-            Err(e) => return Err(ReadError::Parser(e)),
+            Err(ErrMode::Backtrack(e) | ErrMode::Cut(e)) => {
+                return Err(ReadError::Parser(ParseError(e)));
+            }
         };
 
         // Calculate how many bytes were consumed

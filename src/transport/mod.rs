@@ -1,7 +1,8 @@
 use bytes::Bytes;
+use std::fmt;
 use std::str::Utf8Error;
 use thiserror::Error;
-use winnow::error::{ContextError, ErrMode};
+use winnow::error::ContextError;
 
 pub(crate) mod client;
 pub(crate) mod server;
@@ -25,10 +26,22 @@ pub enum ReadError {
     #[error("Unexpected message")]
     UnexpectedMessage,
     #[error("Parser error")]
-    Parser(ErrMode<ContextError>),
+    Parser(#[source] ParseError),
     #[error(transparent)]
     Other(#[from] anyhow::Error),
 }
+
+/// The data received from the transport could not be parsed as a STOMP frame.
+#[derive(Debug)]
+pub struct ParseError(ContextError);
+
+impl fmt::Display for ParseError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Display::fmt(&self.0, f)
+    }
+}
+
+impl std::error::Error for ParseError {}
 
 #[derive(Error, Debug)]
 pub enum WriteError {

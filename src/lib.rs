@@ -45,7 +45,7 @@ pub use handle::client::ClientStompHandle;
 pub use handle::server::ServerStompHandle;
 pub use transport::client::{ClientTransport, ServerResponse};
 pub use transport::server::{ClientData, ServerTransport};
-pub use transport::{ReadData, ReadError, WriteError};
+pub use transport::{ParseError, ReadData, ReadError, WriteError};
 
 mod frame;
 mod handle;
