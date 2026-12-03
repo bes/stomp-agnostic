@@ -120,7 +120,7 @@ where
                     });
                 }
                 // TODO: Host / virtual hosting is not implemented yet
-                tracing::info!("Virtual hosting is not implemented, client asked for {host}");
+                tracing::debug!("Virtual hosting is not implemented, client asked for {host}");
                 if let Some(heartbeat) = heartbeat
                     && (heartbeat.0 > 0 || heartbeat.1 > 0)
                 {
